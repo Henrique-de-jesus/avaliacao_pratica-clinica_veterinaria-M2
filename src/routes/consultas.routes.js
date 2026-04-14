@@ -4,8 +4,8 @@ const consultasControllers = require('../controllers/consultas.controllers');
 
 router.get('/', consultasControllers.listarConsultas);
 router.get('/:id', consultasControllers.buscarConsultaPorId);
-router.post('/', consultasControllers.cadastrarConsulta);
+router.post('/', consultasControllers.criarConsulta);
 router.put('/:id', consultasControllers.atualizarConsulta);
-router.delete('/:id', consultasController.excluirConsulta);
+router.delete('/:id', consultasControllers.excluirConsulta);
 
 module.exports = router;

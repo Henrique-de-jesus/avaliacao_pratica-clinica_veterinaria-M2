@@ -2,6 +2,9 @@ const express = require('express');
 const router = express.Router();
 const tutoresRoutes = require('./tutores.routes');
 const animaisRoutes = require('./animais.routes');
+const consultasRoutes = require('./consultas.routes');
+
+// 1. Rota raiz (GET /)
 
 router.get('/', (req, res) => {
   res.json({ sistema: 'Clínica Veterinária', status: 'Online' });
@@ -9,6 +12,7 @@ router.get('/', (req, res) => {
 
 router.use('/tutores', tutoresRoutes);
 router.use('/animais', animaisRoutes);
+router.use('/consultas', consultasRoutes);
 
 // 3. Rota 404 (A última linha deste arquivo)
 router.use((req, res) => {

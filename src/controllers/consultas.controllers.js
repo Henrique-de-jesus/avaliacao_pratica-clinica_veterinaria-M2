@@ -1,4 +1,4 @@
-const consultaService = require('../services/animais.services');
+const consultaService = require('../services/consultas.services');
 
 // GET /consultas — Lista todas as consultas
 const listarConsultas = async (req, res) => {
@@ -34,8 +34,8 @@ const buscarConsultaPorId = async (req, res) => {
 const criarConsulta = async (req, res) => {
   try {
     // Extrai os dados do corpo da requisição
-    const { animal_id, data_consulta, motivo, diagnostico, veterinario_id } = req.body;
-    const novaConsulta = await consultaService.cadastrarConsulta({ animal_id, data_consulta, motivo, diagnostico, veterinario_id });
+    const { animal_id, data_consulta, motivo, diagnostico, veterinario } = req.body;
+    const novaConsulta = await consultaService.cadastrarConsulta({ animal_id, data_consulta, motivo, diagnostico, veterinario });
 
     // 201 = Created — status correto para criação bem-sucedida
     res.status(201).json({
@@ -53,12 +53,12 @@ const atualizarConsulta = async (req, res) => {
   try {
     // Extrai o ID da consulta a ser atualizada
     const { id } = req.params;
-    const { animal_id, data_consulta, motivo, diagnostico, veterinario_id } = req.body;
-    const consultaAtualizada = await consultaService.atualizarConsulta(id, { animal_id, data_consulta, motivo, diagnostico, veterinario_id });
+    const { animal_id, data_consulta, motivo, diagnostico, veterinario } = req.body;
+    const consultaAtualizada = await consultaService.atualizarConsulta(id, { animal_id, data_consulta, motivo, diagnostico, veterinario });
 
     res.status(200).json({
-      mensagem: 'Animal atualizado com sucesso!',
-      animal: animalAtualizado,
+      mensagem: 'Consulta atualizada com sucesso!',
+      consulta: consultaAtualizada,
     });
   } catch (erro) {
     res.status(400).json({ erro: erro.message });
