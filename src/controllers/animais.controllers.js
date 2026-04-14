@@ -48,4 +48,32 @@ const criarAnimal = async (req, res) => {
   }
 };
 
-module.exports = { listarAnimais, buscarAnimalPorId, criarAnimal };
+// PUT /animais/:id — Atualiza animal existente
+const atualizarAnimal = async (req, res) => {
+  try {
+    // Extrai o ID do animal a ser atualizado
+    const { id } = req.params;
+    const { nome, especie, data_nascimento, tutor_id } = req.body;
+    const animalAtualizado = await animaisService.atualizarAnimal(id, { nome, especie, data_nascimento, tutor_id });  
+
+    res.status(200).json({
+      mensagem: 'Animal atualizado com sucesso!',
+      animal: animalAtualizado,
+    });
+  } catch (erro) {
+    res.status(400).json({ erro: erro.message });
+  }
+};
+// DELETE /animais/:id — Exclui animal
+const excluirAnimal = async (req, res) => {
+  try {
+    // Extrai o ID do animal a ser excluído
+    const { id } = req.params;
+    await animaisService.excluirAnimal(id);
+    res.status(200).json({ mensagem: 'Animal excluído com sucesso!' });
+  } catch (erro) {
+    res.status(400).json({ erro: erro.message });
+  }
+};
+
+module.exports = { listarAnimais, buscarAnimalPorId, criarAnimal, atualizarAnimal, excluirAnimal };

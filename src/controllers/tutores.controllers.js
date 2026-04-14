@@ -1,7 +1,7 @@
 const tutoresService = require('../services/tutores.services');
 
 // GET /tutores — Lista todos os tutores
-const listarTutores = async (req, res) => {
+  const listarTutores = async (req, res) => {
   try {
     const tutores = await tutoresService.listarTodosTutores();
     res.status(200).json({ total: tutores.length, tutores });
@@ -11,7 +11,7 @@ const listarTutores = async (req, res) => {
 };
 
 // GET /tutores/:id — Busca tutor por ID
-const buscarTutorPorId = async (req, res) => {
+  const buscarTutorPorId = async (req, res) => {
   try {
     // Extrai o parâmetro da URL — essa é a responsabilidade do Controller
     const { id } = req.params;
@@ -31,7 +31,7 @@ const buscarTutorPorId = async (req, res) => {
 };
 
 // POST /tutores — Cadastra novo tutor
-const criarTutor = async (req, res) => {
+  const criarTutor = async (req, res) => {
   try {
     // Extrai os dados do corpo da requisição
     const { nome, email, telefone } = req.body;
@@ -47,5 +47,32 @@ const criarTutor = async (req, res) => {
     res.status(400).json({ erro: erro.message });
   }
 };
+// PUT /tutores/:id — Atualiza tutor existente
+  const atualizarTutor = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { nome, email, telefone } = req.body;
+    const tutorAtualizado = await tutoresService.atualizarTutor(id, { nome, email, telefone });
+  // 200 = OK — status correto para atualização bem-sucedida
+    res.status(200).json({
+      mensagem: 'Tutor atualizado com sucesso!',
+      tutor: tutorAtualizado,
+    });
+  } catch (erro) {
+    res.status(400).json({ erro: erro.message });
+  }
+};
+// DELETE /tutores/:id — Exclui tutor
+  const excluirTutor = async (req, res) => {
+  try {
+    // Extrai o ID do tutor a ser excluído
+    // Usa o parametro da URL, que é responsabilidade do Controller
+    const { id } = req.params;
+    await tutoresService.excluirTutor(id);
+    res.status(200).json({ mensagem: 'Tutor excluído com sucesso!' });
+  } catch (erro) {
+    res.status(400).json({ erro: erro.message });
+  }
+};
 
-module.exports = { listarTutores, buscarTutorPorId, criarTutor };
+module.exports = { listarTutores, buscarTutorPorId, criarTutor, atualizarTutor, excluirTutor };
