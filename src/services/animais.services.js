@@ -2,7 +2,19 @@ const pool = require("../db/connection");
 
   const listarTodosAnimais = async () => {
   try{
-    const resultado = await pool.query('SELECT * FROM animais ORDER BY id');
+    const query = `
+      SELECT 
+        a.id,
+        a.nome,
+        a.especie,
+        a.data_nascimento,
+        a.tutor_id,
+        t.nome AS tutor_nome
+      FROM animais a
+      INNER JOIN tutores t ON a.tutor_id = t.id
+      ORDER BY a.id
+    `;
+    const resultado = await pool.query(query);
     return resultado.rows;
   }catch(error){
     console.error("Erro ao listar animais", error.message);
@@ -12,7 +24,19 @@ const pool = require("../db/connection");
 
 
   const buscarAnimalPorId = async (id) => {
-  const resultado = await pool.query('SELECT * FROM animais WHERE id = $1', [id]);
+  const query = `
+    SELECT 
+      a.id,
+      a.nome,
+      a.especie,
+      a.data_nascimento,
+      a.tutor_id,
+      t.nome AS tutor_nome
+    FROM animais a
+    INNER JOIN tutores t ON a.tutor_id = t.id
+    WHERE a.id = $1
+  `;
+  const resultado = await pool.query(query, [id]);
   return resultado.rows[0] || null;
 };
 
